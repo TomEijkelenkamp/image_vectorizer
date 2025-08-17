@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PNG → SVG Vectorizer</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>PNG → SVG Vectorizer</h1>
+      <p>Drop an image, tweak settings, and vectorize.</p>
+    </header>
+
+    <main class="layout">
+      <section class="left">
+        <div id="dropzone" class="dropzone">
+          <input type="file" id="fileInput" accept="image/png, image/jpeg" hidden />
+          <div class="dz-instructions">
+            <strong>Drag & Drop</strong> a PNG/JPG here or <button id="browseBtn" type="button">Browse</button>
+          </div>
+          <img id="preview" alt="preview" />
+        </div>
+
+        <div class="controls">
+          <h3>Vectorization Settings</h3>
+
+          <label>
+            Colors (k‑means): <span id="colorsVal">8</span>
+            <input type="range" id="numberofcolors" min="1" max="32" value="8" />
+          </label>
+
+          <label>
+            Path Omit (min area px): <span id="pathomitVal">8</span>
+            <input type="range" id="pathomit" min="0" max="200" value="8" />
+          </label>
+
+          <label>
+            Line Tolerance (ltres): <span id="ltresVal">1.0</span>
+            <input type="range" id="ltres" min="0.05" max="5" step="0.05" value="1.0" />
+          </label>
+
+          <label>
+            Curve Tolerance (qtres): <span id="qtresVal">1.0</span>
+            <input type="range" id="qtres" min="0.05" max="5" step="0.05" value="1.0" />
+          </label>
+
+          <label>
+            Stroke width: <span id="strokeVal">0.0</span>
+            <input type="range" id="strokewidth" min="0" max="5" step="0.1" value="0.0" />
+          </label>
+
+          <details>
+            <summary>Preprocessing</summary>
+            <label>
+              Median Blur (px): <span id="blurVal">1</span>
+              <input type="range" id="blur" min="0" max="11" step="1" value="1" />
+            </label>
+
+            <label class="row">
+              <input type="checkbox" id="adaptive_threshold" /> Adaptive Threshold
+            </label>
+
+            <label>
+              Manual Threshold (0–255, -1 off): <span id="thrVal">-1</span>
+              <input type="range" id="threshold" min="-1" max="255" step="1" value="-1" />
+            </label>
+          </details>
+
+          <button id="vectorizeBtn" disabled>Vectorize</button>
+
+          <div class="progress" id="progress" hidden>
+            <div class="bar" id="bar" style="width:0%"></div>
+            <div class="meta"><span id="statusMsg">Ready</span> • <span id="elapsed">0.00s</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="right">
+        <div class="result">
+          <h3>Result</h3>
+          <div id="resultBox" class="result-box">
+            <p class="placeholder">Your SVG will appear here.</p>
+          </div>
+          <div id="downloadLinks"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Powered by FastAPI + OpenCV + svgwrite</small>
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
